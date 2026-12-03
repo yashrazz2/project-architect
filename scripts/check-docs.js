@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+const { existsSync, readFileSync } = require("node:fs");
+const { join } = require("node:path");
 
 const DOCS_DIR = process.argv[2] || "./docs";
 const REQUIRED_DOCS = [

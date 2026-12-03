@@ -1,6 +1,6 @@
 # Locked Modular Project Structure
 
-Never dump CSS, JS, or pages into random directories. Lock the exact tree in `TRD.md` before Phase 1 begins:
+Never dump CSS, JS, or pages into random directories, and never create duplicate junk files (`App2.jsx`, `final-final.css`, `utils_new.js`). Lock the exact tree in `TRD.md` before Phase 1 begins:
 
     ├── .gitignore                 # Must ignore .env, node_modules/, dist/, OS junk
     ├── .env.example               # All required env keys with blank values (zero real secrets)
@@ -28,10 +28,14 @@ Never dump CSS, JS, or pages into random directories. Lock the exact tree in `TR
     │   └── assets/
     │       ├── icons/             # SVG / Lottie micro-icons
     │       └── images/            # Optimized WebP / PNG media
-    ├── supabase/                  # Only if using Supabase: schema.sql, rls.sql, seed.sql
+    ├── supabase/                  # Only if using Supabase: migrations/, rls.sql, seed.sql
     ├── firestore.rules            # Only if using Firebase Firestore (+ storage.rules)
     └── server/                    # Only if using a custom Node/Express/FastAPI backend
         ├── routes/
         ├── middleware/
         ├── validators/
         └── index.js
+
+## Config, Database & Environment Rules
+- **Database Migrations & Pagination:** Track every schema change in migration files (never hand-edit production tables), define foreign keys and indexes up front, store dates as UTC timestamps, and paginate every list/feed.
+- **Environment Separation:** Keep dev, staging, and production databases and API keys strictly separate, and commit lockfiles (`package-lock.json` / `pnpm-lock.yaml`) so builds stay reproducible.
