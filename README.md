@@ -22,7 +22,7 @@ Or copy `SKILL.md`, `references/`, `assets/`, and `scripts/` into your local `.c
 
 ## Validate Blueprints
 
-    node scripts/check-docs.mjs ./docs
+    node scripts/check-docs.js ./docs
 
 ## Structure
 
@@ -44,7 +44,7 @@ Or copy `SKILL.md`, `references/`, `assets/`, and `scripts/` into your local `.c
     │   ├── planning-workflow.md
     │   └── project-structure.md
     └── scripts/
-        └── check-docs.mjs
+        └── check-docs.js
 
 ## License
 
